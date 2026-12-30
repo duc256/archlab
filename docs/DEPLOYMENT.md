@@ -5,7 +5,7 @@
 ## What the host must do
 
 - **HTTPS**, or `localhost`. Browsers offer some features ArchLab uses only there.
-- **The right content types:** `text/html` for the page, `text/css` for styles and `text/javascript` for scripts. The simulation runs in a module worker, and browsers refuse one with the wrong content type.
+- **The right content types:** `text/html` for the page, `text/css` for styles and `text/javascript` or `application/javascript` for scripts. The simulation runs in a module worker, and browsers refuse one with the wrong content type.
 - Nothing else. All addresses in the site are relative, so it works at a domain's root and in a subfolder such as `/archlab/` without
   a rebuild. There is one page and no client-side routing, so no redirect or 404 rule is needed.
 
@@ -19,7 +19,7 @@ GitHub Free publishes Pages only from public repositories. Paid plans can publis
 `.github/workflows/pages.yml` runs the checks, builds the site and publishes it. Only its last job may publish. The actions it uses are pinned to exact
 revisions of GitHub's own actions.
 
-**These workflows have not run on GitHub yet.** Their commands were tried on Windows and in a Linux container.
+This is how <https://duc256.github.io/archlab/> is published.
 
 To take a site down, use **Unpublish site** under **Settings > Pages**. To go back to an earlier version, run the workflow again from that version.
 

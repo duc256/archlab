@@ -3,7 +3,7 @@
 ArchLab shows how a small web system queues under load: a load balancer, 1 to 6 API replicas and PostgreSQL. You draw the
 system, set a workload, and it simulates every request in your browser. There is no server, and nothing you enter is uploaded.
 
-**Website:** the intended address is <https://duc256.github.io/archlab/>. It is not online yet.
+**Open ArchLab: <https://duc256.github.io/archlab/>**
 
 It is for developers who want to see *why* a system slows down, and what a change would do, before building it.
 
@@ -28,7 +28,8 @@ Read [the case study](docs/CASE-STUDY.md) before you rely on a number.
 
 ## Install (Windows CMD)
 
-You need Node.js 22.18 or newer.
+You do not need this to use the website. To run ArchLab on your own computer, get the source from this repository or from
+[Releases](https://github.com/duc256/archlab/releases). You need Node.js 22.18 or newer.
 
 ```cmd
 npm ci
