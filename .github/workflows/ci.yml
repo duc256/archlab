@@ -55,6 +55,7 @@ jobs:
       - run: npm ci
       - if: matrix.install != ''
         run: npx playwright install --with-deps ${{ matrix.install }}
-      - run: npm run test:browser
+      # Two at a time: simulations compete for the few processors of a free runner.
+      - run: npm run test:browser -- --workers=2
         env:
           ARCHLAB_BROWSER: ${{ matrix.browser }}

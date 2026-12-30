@@ -48,6 +48,14 @@ test('separates a completed simulation from unmet requirements', async ({ app: p
 });
 
 test('stays usable while busy, keeps its snapshot, cancels and runs again', async ({ app: page }) => {
+  // The real worker, slowed down whenever it reports progress: on a slow computer the run could otherwise end before the steps below do.
+  // This comes first because the page keeps a worker for the next run.
+  await page.context().route(/simulation\.worker.*\.js/, async (route) => {
+    const response = await route.fetch();
+    const slow = `const send = self.postMessage.bind(self);
+      self.postMessage = (message) => { send(message); if (message.type === 'progress') for (const from = performance.now(); performance.now() - from < 1000;); };\n`;
+    await route.fulfill({ response, body: slow + await response.text() });
+  });
   await example(page, 'First look');
   await run(page);
   await upload(page, 'Open file', JSON.stringify(sustained()));
@@ -58,6 +66,7 @@ test('stays usable while busy, keeps its snapshot, cancels and runs again', asyn
   await expect(node(page, 'traffic')).toContainText('7 users');
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(status(page)).toHaveText(/^Cancelled/, { timeout: 500 });
+  await page.context().unrouteAll();
   await page.getByRole('button', { name: 'Run again' }).click();
   await expect(status(page)).toHaveText(/^Completed/, { timeout: 30_000 });
   await view(page, 'Results');

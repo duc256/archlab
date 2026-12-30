@@ -76,3 +76,19 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['laptop', 1100, 70
     }
   });
 }
+
+test('fits a phone viewport with a wider system font', async ({ app: page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  // Fonts differ between computers. Wider letters stand in for a wide font on all of them, from the first drawing on.
+  await page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('body, button { letter-spacing: 0.12em; }');
+    document.adoptedStyleSheets = [sheet];
+  });
+  await page.reload();
+  await run(page);
+  for (const v of ['Design', 'Results', 'Compare'] as const) {
+    await view(page, v);
+    expect(await layoutProblems(page), v).toEqual([]);
+  }
+});

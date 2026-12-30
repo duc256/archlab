@@ -119,7 +119,8 @@ progress { flex: 0 1 260px; height: 8px; accent-color: var(--accent); }
 .sidebar .hint { margin-top: 8px; }
 .palette, .scenarios, .component-list, .examples { list-style: none; padding: 0; }
 .palette { display: grid; gap: 4px; }
-.palette button { width: 100%; justify-content: flex-start; border-left: 3px solid var(--kind, var(--line)); }
+/* With a wide system font, the note at the end moves to a second line instead of leaving the button. */
+.palette button { width: 100%; flex-wrap: wrap; row-gap: 0; justify-content: flex-start; border-left: 3px solid var(--kind, var(--line)); }
 .palette button > span:first-of-type { flex: 1; text-align: left; }
 .palette button:not(:disabled) { cursor: grab; }
 .palette button:disabled { border-color: transparent; border-left-color: var(--kind); }
