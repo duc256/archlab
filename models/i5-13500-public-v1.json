@@ -1,0 +1,46 @@
+{
+  "schema_version": "archlab-model-1.0",
+  "profile_id": "i5-13500-public-v1",
+  "kind": "calibrated",
+  "model": "continuous-quota-v1",
+  "service_seed": 314159,
+  "stages": {
+    "balancer_ingress": {
+      "distribution": "fixed",
+      "mean_cpu_us": 76
+    },
+    "api_pre": {
+      "distribution": "fixed",
+      "mean_cpu_us": 57
+    },
+    "database": {
+      "distribution": "fixed",
+      "mean_cpu_us": 82
+    },
+    "api_post": {
+      "distribution": "fixed",
+      "mean_cpu_us": 41
+    },
+    "balancer_egress": {
+      "distribution": "fixed",
+      "mean_cpu_us": 50
+    }
+  },
+  "links": {
+    "host_one_way_us": 1433,
+    "internal_one_way_us": 100
+  },
+  "calibration_refs": [
+    "Ten InfraForge runs on one computer: five each with 50 and 100 users. Their IDs and data are not published",
+    "Five idle observations of the same computer, for PostgreSQL's idle CPU use",
+    "Same numbers as the project's internal profile, whose file has SHA-256 c417ceab27aed8c3ee4ba587824d2cc80887e783172b001c8deb2b40834ca352"
+  ],
+  "limitations": [
+    "Partially calibrated CPU demands for the i5-13500 Windows 11 / Docker Desktop reference environment; not validated on held-out data. Anchored to one replica, 50–100 users, 100 ms think time (~475–958 rps).",
+    "CPU demand varies with load; constant values are an approximation. Lower load, saturation, different replicas and resource limits are extrapolation.",
+    "Balancer ingress/egress and API pre/post splits retain illustrative ratios; only totals measured. Fixed distributions are assumptions; no per-request CPU distribution identified.",
+    "Host delay is an effective residual proxy (mean client latency minus balancer handler, divided by two); not physical propagation and may double-count waiting. Internal delay retains illustrative 100 us per direction.",
+    "PostgreSQL demand subtracts estimated idle container CPU, which may change under load; health checks and pings not individually modeled.",
+    "Continuous quota omits CFS throttling, host scheduling, TCP, memory, caching and hardware heterogeneity. Tail latency may be inaccurate. Timeout immediately releases modeled resources."
+  ]
+}

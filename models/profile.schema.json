@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ArchLab model profile v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "archlab-model-1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "kind": {
+      "enum": [
+        "illustrative",
+        "calibrated"
+      ]
+    },
+    "model": {
+      "const": "continuous-quota-v1"
+    },
+    "service_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "stages": {
+      "type": "object",
+      "properties": {
+        "balancer_ingress": {
+          "type": "object",
+          "properties": {
+            "distribution": {
+              "enum": [
+                "fixed",
+                "exponential"
+              ]
+            },
+            "mean_cpu_us": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "distribution",
+            "mean_cpu_us"
+          ],
+          "additionalProperties": false
+        },
+        "api_pre": {
+          "type": "object",
+          "properties": {
+            "distribution": {
+              "enum": [
+                "fixed",
+                "exponential"
+              ]
+            },
+            "mean_cpu_us": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "distribution",
+            "mean_cpu_us"
+          ],
+          "additionalProperties": false
+        },
+        "database": {
+          "type": "object",
+          "properties": {
+            "distribution": {
+              "enum": [
+                "fixed",
+                "exponential"
+              ]
+            },
+            "mean_cpu_us": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "distribution",
+            "mean_cpu_us"
+          ],
+          "additionalProperties": false
+        },
+        "api_post": {
+          "type": "object",
+          "properties": {
+            "distribution": {
+              "enum": [
+                "fixed",
+                "exponential"
+              ]
+            },
+            "mean_cpu_us": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "distribution",
+            "mean_cpu_us"
+          ],
+          "additionalProperties": false
+        },
+        "balancer_egress": {
+          "type": "object",
+          "properties": {
+            "distribution": {
+              "enum": [
+                "fixed",
+                "exponential"
+              ]
+            },
+            "mean_cpu_us": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "distribution",
+            "mean_cpu_us"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "balancer_ingress",
+        "api_pre",
+        "database",
+        "api_post",
+        "balancer_egress"
+      ],
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "host_one_way_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "internal_one_way_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "host_one_way_us",
+        "internal_one_way_us"
+      ],
+      "additionalProperties": false
+    },
+    "calibration_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 250
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_id",
+    "kind",
+    "model",
+    "service_seed",
+    "stages",
+    "links",
+    "calibration_refs",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "calibrated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "calibration_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "archlab-model-1.0",
+  "profile_id": "illustrative-continuous-v1",
+  "kind": "illustrative",
+  "model": "continuous-quota-v1",
+  "service_seed": 314159,
+  "stages": {
+    "balancer_ingress": {
+      "distribution": "fixed",
+      "mean_cpu_us": 60
+    },
+    "api_pre": {
+      "distribution": "fixed",
+      "mean_cpu_us": 70
+    },
+    "database": {
+      "distribution": "fixed",
+      "mean_cpu_us": 120
+    },
+    "api_post": {
+      "distribution": "fixed",
+      "mean_cpu_us": 50
+    },
+    "balancer_egress": {
+      "distribution": "fixed",
+      "mean_cpu_us": 40
+    }
+  },
+  "links": {
+    "host_one_way_us": 300,
+    "internal_one_way_us": 100
+  },
+  "calibration_refs": [],
+  "limitations": [
+    "Illustrative assumptions, not fit to measurements",
+    "Continuous CPU capacity; no CFS throttling, memory, caching or TCP model",
+    "Timeout immediately releases modeled resources"
+  ]
+}

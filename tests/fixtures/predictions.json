@@ -1,0 +1,79 @@
+[
+  {
+    "file": "examples/smoke.json",
+    "sha256": "e4af7ed318ce649b8914a90d6040e8e906f97bf4eb237d5ec6013520a18e9ea2",
+    "metrics": {
+      "successful_throughput_rps": 39.2,
+      "p50_latency_ms": 1.72,
+      "p95_latency_ms": 1.72,
+      "p99_latency_ms": 1.72,
+      "error_rate_percent": 0
+    }
+  },
+  {
+    "file": "examples/baseline.json",
+    "sha256": "f0e58d9ca6ac682f9d56e6f2b62264769344e6b30b907e37058d37fc52b1815a",
+    "metrics": {
+      "successful_throughput_rps": 982.9333333333333,
+      "p50_latency_ms": 1.8,
+      "p95_latency_ms": 1.88,
+      "p99_latency_ms": 1.88,
+      "error_rate_percent": 0
+    }
+  },
+  {
+    "file": "examples/three-replicas.json",
+    "sha256": "d9da34b96102a92fd66c54fdfaf65afa53adb0b6c21affcb3d3e7e7df0d1833e",
+    "metrics": {
+      "successful_throughput_rps": 982.9166666666666,
+      "p50_latency_ms": 1.8,
+      "p95_latency_ms": 1.88,
+      "p99_latency_ms": 1.88,
+      "error_rate_percent": 0
+    }
+  },
+  {
+    "file": "examples/overloaded-api.json",
+    "sha256": "f392f8c41c9e4d850594be00e93bd24258581734eef0d1476821af9cce53a41f",
+    "metrics": {
+      "successful_throughput_rps": 2083.3333333333335,
+      "p50_latency_ms": 10.4,
+      "p95_latency_ms": 10.68,
+      "p99_latency_ms": 10.8,
+      "error_rate_percent": 0
+    }
+  },
+  {
+    "file": "examples/10k-modeled-users.json",
+    "sha256": "7b8b1e3074d487c0da2fcf175293aa49ef47892bee01bf1907ce6fda11182c31",
+    "metrics": {
+      "successful_throughput_rps": 0,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "p99_latency_ms": null,
+      "error_rate_percent": 100
+    }
+  },
+  {
+    "file": "examples/10k-sustained-load.json",
+    "sha256": "67929911d531865107de469569cf225de6094fa70a1cb8b989d6b1e4925783c1",
+    "metrics": {
+      "successful_throughput_rps": 2480.5333333333333,
+      "p50_latency_ms": 3000,
+      "p95_latency_ms": 3060.96,
+      "p99_latency_ms": 3521.08,
+      "error_rate_percent": 0
+    }
+  },
+  {
+    "file": "examples/import/synthetic-experiment.json",
+    "sha256": "debb5bd13b743cf8a3cadb80adfd40a80a51d855900bce0f8dd7e7136c32cfb6",
+    "metrics": {
+      "successful_throughput_rps": 984.65,
+      "p50_latency_ms": 1.8,
+      "p95_latency_ms": 1.88,
+      "p99_latency_ms": 2.12,
+      "error_rate_percent": 0
+    }
+  }
+]

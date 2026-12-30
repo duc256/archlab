@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "result_id": "synthetic-sample-report",
+  "result_type": "measured",
+  "experiment": {
+    "schema_version": "1.0",
+    "name": "synthetic-sample",
+    "architecture": {
+      "load_balancer": {
+        "strategy": "round_robin"
+      },
+      "application": {
+        "type": "catalog-api-v1",
+        "replicas": 1,
+        "cpu_millicores": 1000,
+        "memory_mib": 512,
+        "db_pool_size": 10
+      },
+      "database": {
+        "type": "postgresql",
+        "cpu_millicores": 2000,
+        "memory_mib": 2048,
+        "max_connections": 100
+      },
+      "cache": {
+        "enabled": false
+      }
+    },
+    "dataset": {
+      "product_count": 10000,
+      "seed": 42
+    },
+    "workload": {
+      "type": "closed",
+      "virtual_users": 100,
+      "think_time_ms": 100,
+      "request_timeout_ms": 2000,
+      "warmup_seconds": 5,
+      "duration_seconds": 20,
+      "access_pattern": "uniform",
+      "seed": 42
+    },
+    "success_criteria": {
+      "min_throughput_rps": 0,
+      "max_p95_latency_ms": 250,
+      "max_error_rate_percent": 1
+    }
+  },
+  "status": "completed",
+  "observation_seconds": 20,
+  "counts": {
+    "attempted": 19000,
+    "successful": 19000,
+    "failed": 0,
+    "timeouts": 0,
+    "window_successful_completions": 18980
+  },
+  "metrics": {
+    "successful_throughput_rps": 949,
+    "p50_latency_ms": 2.5,
+    "p95_latency_ms": 4.5,
+    "p99_latency_ms": 6.5,
+    "error_rate_percent": 0
+  },
+  "provenance": {
+    "engine_version": "synthetic",
+    "reference_version": "catalog-api-v1",
+    "metric_policy": "window-cohort-v1",
+    "synthetic_fixture": true,
+    "environment": {
+      "note": "Invented numbers that only show the file format and exercise the tests. Not a measurement.",
+      "engine_commit": "synthetic-build-dirty",
+      "service_limits": [
+        {
+          "service": "api-1",
+          "cpu_millicores": 1000,
+          "memory_mib": 512
+        },
+        {
+          "service": "balancer",
+          "cpu_millicores": 250,
+          "memory_mib": 128
+        },
+        {
+          "service": "db",
+          "cpu_millicores": 2000,
+          "memory_mib": 2048
+        }
+      ]
+    },
+    "model_profile": null
+  },
+  "evaluation": "pass",
+  "cleanup_status": "succeeded",
+  "warnings": [
+    "SYNTHETIC FIXTURE ONLY: every number in this file was invented"
+  ],
+  "components": {
+    "observability": {
+      "version": "infraforge-observability-v1",
+      "services": {
+        "api-1": {
+          "cpu": {
+            "mean_quota_percent": 20,
+            "quota_millicores": 1000
+          },
+          "cpu_throttling": {
+            "throttled_periods_percent": 0
+          }
+        },
+        "balancer": {
+          "cpu": {
+            "mean_quota_percent": 60,
+            "quota_millicores": 250
+          },
+          "cpu_throttling": {
+            "throttled_periods_percent": 5
+          }
+        },
+        "db": {
+          "cpu": {
+            "mean_quota_percent": 10,
+            "quota_millicores": 2000
+          },
+          "cpu_throttling": {
+            "throttled_periods_percent": 0
+          }
+        }
+      }
+    }
+  }
+}
